@@ -13,45 +13,21 @@ load(
 
 load("@bazel_tools//tools/build_defs/cc:action_names.bzl", "ACTION_NAMES")
 
+XPACK = "/home/sudh_iit2022177/tools/xpack-riscv-none-elf-gcc-15.2.0-1/bin"
+
 def _impl(ctx):
     tool_paths = [
-    tool_path(
-        name = "ar",
-        path = "/usr/bin/riscv64-linux-gnu-ar",
-    ),
-    tool_path(
-        name = "cpp",
-        path = "/usr/bin/riscv64-linux-gnu-cpp",
-    ),
-    tool_path(
-        name = "gcc",
-        path = "/usr/bin/riscv64-linux-gnu-gcc",
-    ),
-    tool_path(
-        name = "gcov",
-        path = "/usr/bin/riscv64-linux-gnu-gcov",
-    ),
-    tool_path(
-        name = "ld",
-        path = "/usr/bin/riscv64-linux-gnu-ld",
-    ),
-    tool_path(
-        name = "nm",
-        path = "/usr/bin/riscv64-linux-gnu-nm",
-    ),
-    tool_path(
-        name = "objcopy",
-        path = "/usr/bin/riscv64-linux-gnu-objcopy",
-    ),
-    tool_path(
-        name = "objdump",
-        path = "/usr/bin/riscv64-linux-gnu-objdump",
-    ),
-    tool_path(
-        name = "strip",
-        path = "/usr/bin/riscv64-linux-gnu-strip",
-    ),
-]
+    tool_path(name = "ar",       path = XPACK + "/riscv-none-elf-ar"),
+    tool_path(name = "cpp",      path = XPACK + "/riscv-none-elf-cpp"),
+    tool_path(name = "gcc",      path = XPACK + "/riscv-none-elf-gcc"),
+    tool_path(name = "gcov",     path = XPACK + "/riscv-none-elf-gcov"),
+    tool_path(name = "ld",       path = XPACK + "/riscv-none-elf-ld"),
+    tool_path(name = "nm",       path = XPACK + "/riscv-none-elf-nm"),
+    tool_path(name = "objcopy",  path = XPACK + "/riscv-none-elf-objcopy"),
+    tool_path(name = "objdump",  path = XPACK + "/riscv-none-elf-objdump"),
+    tool_path(name = "strip",    path = XPACK + "/riscv-none-elf-strip"),
+
+    ]
 
     return cc_common.create_cc_toolchain_config_info(
         ctx = ctx,
@@ -65,9 +41,10 @@ def _impl(ctx):
         abi_libc_version = "unknown",
         tool_paths = tool_paths,
         cxx_builtin_include_directories = [
-            "/usr/lib/gcc-cross/riscv64-linux-gnu/13/include",
-            "/usr/riscv64-linux-gnu/include",
-            "/usr/include",],        
+            "/home/sudh_iit2022177/tools/xpack-riscv-none-elf-gcc-15.2.0-1/lib/gcc/riscv-none-elf/15.2.0/include",
+            "/home/sudh_iit2022177/tools/xpack-riscv-none-elf-gcc-15.2.0-1/lib/gcc/riscv-none-elf/15.2.0/include-fixed",
+            "/home/sudh_iit2022177/tools/xpack-riscv-none-elf-gcc-15.2.0-1/riscv-none-elf/include",
+        ],        
         features = [],
         action_configs = [],
         artifact_name_patterns = [],
