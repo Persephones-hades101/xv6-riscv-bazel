@@ -1,0 +1,90 @@
+toolchain(
+    name = "riscv_toolchain",
+    toolchain = "//toolchain:xv6_cc_toolchain",
+    toolchain_type = "@bazel_tools//tools/cpp:toolchain_type",
+    exec_compatible_with = [],
+    target_compatible_with = [],
+)
+
+
+genrule(
+    name = "create_fs_image",
+
+    srcs = [
+        "//mkfs:compile_mkfs",
+        "README",
+        "//user:uprogs",
+    ],
+
+    outs = [
+        "fs.img"
+    ],
+
+    cmd = """
+        mkdir -p user
+
+        uprogs=""
+        for f in $(locations //user:uprogs); do
+            base=$$(basename "$$f")
+            cp "$$f" "user/$$base"
+            chmod +x "user/$$base"
+            uprogs="$$uprogs user/$$base"
+        done
+
+        readme=$(location README)
+        readme=$${readme#./}
+
+        $(location //mkfs:compile_mkfs) \
+            $@ \
+            "$$readme" \
+            $$uprogs
+            """
+)
+
+
+genrule(
+    name = "gdbinit",
+    srcs = [".gdbinit.tmpl-riscv"],
+    outs = [".gdbinit"],
+    cmd = """
+        GDBPORT=$$(expr `id -u` % 5000 + 25000)
+        sed "s/:1234/:$$GDBPORT/" $< > $@
+    """,
+)
+
+
+sh_binary(
+    name = "qemu",
+    srcs = ["run_qemu.sh"],
+    data = [
+        "//kernel:kernel",
+        "//:create_fs_image",
+        "//:check-qemu-version",
+    ],
+)
+
+sh_binary(
+    name = "qemu-gdb",
+    srcs = ["run_qemu_gdb.sh"],
+    data = [
+        "//kernel:kernel",
+        "//:create_fs_image",
+        "//:gdbinit",
+        "//:check-qemu-version",
+    ],
+)
+
+sh_binary(
+    name = "print-gdbport",
+    srcs = ["tools/print_gdbport.sh"],
+)
+
+sh_binary(
+    name = "check-qemu-version",
+    srcs = ["tools/check_qemu_version.sh"],
+)
+
+sh_binary(
+    name = "fmt",
+    srcs = ["tools/fmt.sh"],   
+)

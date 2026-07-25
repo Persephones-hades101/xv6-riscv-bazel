@@ -1,0 +1,7 @@
+module(
+    name = "xv6-riscv",
+    version = "0.1.0",
+)
+
+register_toolchains("//:riscv_toolchain")
+

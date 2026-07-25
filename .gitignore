@@ -10,3 +10,10 @@ _*
 /user/usys.S
 .gdbinit
 TAGS
+compare*
+*report*
+bazel-bin
+bazel-out
+bazel-testlogs
+bazel-xv6-riscv
+toolchain/toolchain_config_copy.bzl

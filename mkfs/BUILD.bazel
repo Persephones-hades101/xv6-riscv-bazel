@@ -1,0 +1,20 @@
+genrule(
+    name = "compile_mkfs",
+
+    srcs = [
+        "mkfs.c",
+        "//kernel:kernel_header_files",
+    ],
+
+    outs = [
+        "mkfs",
+    ],
+    visibility = ["//visibility:public"],
+    cmd = """
+        gcc \
+            -Wno-unknown-attributes \
+            -I. \
+            $(location mkfs.c) \
+            -o $@
+    """,
+)

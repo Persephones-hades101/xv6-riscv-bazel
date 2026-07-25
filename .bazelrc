@@ -1,0 +1,6 @@
+startup --output_user_root=/mnt/c/Users/sudh4/Desktop/learn_make_maven_to_bazel/.cache/bazel
+common --repository_cache=/mnt/c/Users/sudh4/Desktop/learn_make_maven_to_bazel/.cache/bazel-repo
+build  --disk_cache=/mnt/c/Users/sudh4/Desktop/learn_make_maven_to_bazel/.cache/bazel-disk
+common  --enable_bzlmod
+
+build --strip=never

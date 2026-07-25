@@ -1,0 +1,85 @@
+load("//:defs.bzl", "COPTS", "LDFLAGS")
+exports_files([
+    "fs.h",
+    "param.h",
+])
+
+SRCS = [
+    "entry.S",
+    "bio.c",
+    "console.c",
+    "main.c",
+    "syscall.c",
+    "trap.c",
+    "proc.c",
+    "spinlock.c",
+    "sleeplock.c",
+    "file.c",
+    "fs.c",
+    "log.c",
+    "pipe.c",
+    "kalloc.c",
+    "vm.c",
+    "uart.c",
+    "exec.c",
+    "start.c",
+    "string.c",
+    "sysfile.c",
+    "sysproc.c",
+    "virtio_disk.c",
+    "plic.c",
+    "printk.c",
+    "kernelvec.S",
+    "swtch.S",
+    "trampoline.S",
+]
+
+
+HDRS = [
+    "buf.h",
+    "defs.h",
+    "elf.h",
+    "fcntl.h",
+    "file.h",
+    "fs.h",
+    "memlayout.h",
+    "param.h",
+    "proc.h",
+    "riscv.h",
+    "sleeplock.h",
+    "spinlock.h",
+    "stat.h",
+    "syscall.h",
+    "types.h",
+    "virtio.h",
+    "vm.h", 
+]
+
+
+
+cc_library(
+    name = "kernel_headers",
+    hdrs = HDRS,
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "kernel_header_files",
+    srcs = HDRS,
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "kernel",
+    srcs = SRCS,
+    copts = COPTS,
+    linkopts = LDFLAGS + [
+        "-T",
+        "$(location :kernel_bazel.ld)",  # 1. Uses $(location) so Bazel finds it in the sandbox
+    ],
+    additional_linker_inputs = ["kernel_bazel.ld",],  # 2. Exposes kernel.ld to the sandboxed linker
+    deps = [":kernel_headers",],
+    visibility = ["//visibility:public"],
+)
+

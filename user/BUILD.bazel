@@ -1,0 +1,57 @@
+load(":user_program.bzl", "xv6_user_binaries")
+
+genrule(
+    name = "generate_usys",
+    srcs = ["usys.pl"],
+    outs = ["usys.S"],
+    cmd = "perl $(location usys.pl) > $@",
+)
+
+
+
+
+HDRS = [
+  "user.h",
+]
+
+
+cc_library(
+  name = "user_headers",
+  hdrs = HDRS,
+  includes = ["."],
+)
+
+
+USER_PROGS = [
+    "cat",
+    "echo",
+    "forktest",
+    "grep",
+    "init",
+    "kill",
+    "ln",
+    "ls",
+    "mkdir",
+    "rm",
+    "sh",
+    "stressfs",
+    "usertests",
+    "grind",
+    "wc",
+    "zombie",
+    "logstress",
+    "forphan",
+    "dorphan",
+    "sync",
+]
+
+
+xv6_user_binaries(USER_PROGS)
+
+filegroup(
+  name = "uprogs",
+  srcs = [":_" + prog for prog in USER_PROGS],
+  visibility = ["//visibility:public"],
+)
+
+
